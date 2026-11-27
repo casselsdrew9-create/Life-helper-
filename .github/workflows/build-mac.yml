@@ -27,7 +27,7 @@ jobs:
 
       - name: Build Mac application
         run: |
-          python -m PyInstaller --windowed --onedir --name "DecisionHelper" "Decision maker.py"
+          python -m PyInstaller --windowed --onedir --name "DecisionHelper" "Decision maker"
 
       - name: Upload Mac application
         uses: actions/upload-artifact@v4
