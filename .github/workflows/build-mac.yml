@@ -1,1 +1,32 @@
+name: Build Mac App
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: Build Mac application
+        run: |
+          python -m PyInstaller --windowed --onedir --name "DecisionHelper" first_exe.py
+
+      - name: Upload Mac application
+        uses: actions/upload-artifact@v4
+        with:
+          name: DecisionHelper-macOS
+          path: dist/DecisionHelper.app
